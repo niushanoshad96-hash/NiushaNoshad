@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NIUSHA NOSHAD — Interactive CV</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Lato:wght@400;700&display=swap');
+  * {margin:0;padding:0;box-sizing:border-box;}
+  html, body {
+    height:100%;
+    background:#f8f8f8;
+    font-family:'Inter',sans-serif;
+    color:#222;
+    overflow-x:hidden;
+    scroll-behavior:smooth;
+  }
+
+  /* Intro section */
+  .intro {
+    position:fixed;inset:0;display:flex;flex-direction:column;
+    justify-content:center;align-items:center;
+    background:linear-gradient(180deg,#fff,#eee);
+    z-index:1000;text-align:center;gap:32px;
+    transition:opacity .6s ease,visibility .6s ease;
+  }
+  .intro.hidden {opacity:0;visibility:hidden;}
+
+  .intro h1 {
+    font-family:'Lato',sans-serif;
+    font-size:56px;letter-spacing:8px;color:#222;
+    border-right:3px solid #222;
+    white-space:nowrap;overflow:hidden;width:0;
+    animation:typing 3s steps(20,end) forwards,blink .8s infinite;
+  }
+  @keyframes typing {to{width:18ch}}
+  @keyframes blink {50%{border-color:transparent}}
+
+  .intro button {
+    padding:12px 30px;border:1px solid #ccc;background:#fff;
+    border-radius:999px;cursor:pointer;font-weight:600;letter-spacing:.5px;
+    transition:background .3s,transform .2s;opacity:0;
+    animation:fadeIn 1s ease 3s forwards;
+  }
+  .intro button:hover {background:#f0f0f0;transform:translateY(-1px);}
+  @keyframes fadeIn {from{opacity:0}to{opacity:1}}
+
+  /* Sections */
+  section {
+    min-height:100vh;
+    display:flex;flex-direction:column;
+    justify-content:center;align-items:center;
+    text-align:center;gap:12px;padding:0 24px;
+    opacity:0;transform:translateY(40px);
+    transition:opacity 1s ease,transform 1s ease;
+  }
+  section.visible {opacity:1 !important;transform:translateY(0) !important;}
+  h2 {
+    font-family:'Lato',sans-serif;
+    font-size:36px;
+    color:#333;margin-bottom:8px;
+  }
+  p {max-width:760px;line-height:1.65;font-size:18px;opacity:.92;}
+  nav {
+    position:fixed;top:26px;right:40px;z-index:10;
+    display:flex;flex-wrap:wrap;gap:10px;
+  }
+  nav a {
+    color:#5a5a5a;text-decoration:none;font-weight:600;
+    transition:color .3s;
+  }
+  nav a:hover {color:#000;}
+  footer {font-size:16px;margin-top:10px;}
+  a.email {color:#000;text-decoration:none;border-bottom:1px solid #999;transition:.3s;}
+  a.email:hover {color:#555;border-color:#555;}
+
+  /* Flash animation */
+  .flash {
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    background:white;z-index:9999;opacity:1;
+    animation:flashAnim .8s ease-out forwards;
+  }
+  @keyframes flashAnim {0%{opacity:1}100%{opacity:0}}
+
+  /* Music button */
+  #music-btn {
+    position:fixed;bottom:20px;left:20px;z-index:50;
+    padding:10px 14px;border:none;border-radius:50%;
+    background:#fff;box-shadow:0 0 10px rgba(0,0,0,0.2);
+    cursor:pointer;font-size:20px;transition:background .3s;
+  }
+  #music-btn:hover {background:#f0f0f0;}
+
+  /* Responsive design */
+  @media (max-width:900px) {
+    h2 {font-size:30px;}
+    p {font-size:17px;padding:0 10px;}
+    nav {right:20px;top:18px;}
+    .intro h1 {font-size:42px;letter-spacing:5px;}
+  }
+  @media (max-width:600px) {
+    .intro h1 {font-size:32px;letter-spacing:3px;}
+    .intro button {padding:10px 22px;font-size:15px;}
+    section {padding:0 12px;}
+    nav {position:static;justify-content:center;margin-top:15px;}
+    nav a {margin:0 10px;}
+    #music-btn {bottom:15px;left:15px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Intro -->
+<div class="intro" id="intro">
+  <h1>NIUSHA NOSHAD</h1>
+  <button id="enterBtn">ENTER</button>
+</div>
+
+<!-- Music -->
+<audio id="bg-music" src="intro.mp3" loop preload="auto"></audio>
+<button id="music-btn" title="Play Music">🎵</button>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#experience">Experience</a>
+  <a href="#education">Education</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+  <h2>About Me</h2>
+  <p>
+    Photographer and professional photo editor<br> with a strong eye for detail, aesthetics, and emotion.<br>
+    Over the past ten years, I have edited more than <strong>150,000 photos</strong>including portraits, weddings, family sessions, and commercial projects.<br>
+    My dual background in photography and retouching allows me to manage every stage of the creative process, from capturing the perfect shot to refining its final look.<br>
+    I have also gained valuable experience managing a talented team of photographers and photo editors, successfully leading large-scale projects and achieving creative goals with precision and consistency.<br>
+    Renowned for my warm communication style, reliability, and artistic discipline, I deliver clean, timeless, and emotionally engaging visuals that leave a lasting impression.
+  </p>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <p>
+    <strong>• Advanced Photo Editing:</strong> Adobe Photoshop, Lightroom, AI Tools, Retouching, and Color Grading<br>
+    <strong>• Professional Photography:</strong> Portraits, Commercial, Events, and Product Shoots<br>
+    <strong>• Visual Aesthetics:</strong> Composition, Lighting, and Creative Direction<br>
+    <strong>• Team Leadership:</strong> Managing photographers, editors, and creative production workflows<br>
+    <strong>• Client Communication:</strong> Excellent interpersonal skills and customer satisfaction focus<br>
+    <strong>• Technical Workflow:</strong> File organization, color calibration, macOS environment<br>
+    <strong>• AI Integration:</strong> Efficient use of artificial intelligence for editing and productivity<br>
+    <strong>• Project Management:</strong> Scheduling, coordination, and consistency in visual output
+  </p>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <p>
+    <strong>Studio Photo Rose (2023 – 2025)</strong><br>
+    <em>Lead Photographer & Senior Photo Editor</em><br>
+    Managed and worked directly with a creative team of photographers and editors, delivering top-quality results on schedule. 
+    Directed studio sessions, performed high-end retouching, and ensured consistent artistic standards.
+  </p>
+  <p>
+    <strong>36PiX (2023)</strong><br>
+    <em>Photo Editor & Yearbook Designer</em><br>
+    Retouched portraits for more than 50 schools and designed professional yearbooks with a unified visual language. 
+    Delivered natural, clean, and authentic edits with attention to tone and lighting consistency.
+  </p>
+  <p>
+    <strong>Atelie Kimia (2020 – 2022)</strong><br>
+    <em>Photographer & Photo Editor</em><br>
+    Collaborated on portrait and event projects, handling photography, editing, and client delivery with strong attention to creative and technical detail.
+  </p>
+  <p>
+    <strong>City Theater of Tehran (2016)</strong><br>
+    <em>Photographer & Videographer</em><br>
+    Captured behind-the-scenes visuals and created media archives for theatrical productions and cultural documentation.
+  </p>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <p>
+    • M.A. Adult Education – UQAM<br>
+    • B.A. & M.A. French Translation – Azad University of Tehran<br>
+    • Photography Program – University of Tehran
+  </p>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>
+    Available for freelance and full-time opportunities.<br>
+    Fluent in <strong>English</strong> and <strong>French</strong> — open to international collaborations.
+  </p>
+ <footer>
+  <a class="email" href="mailto:NoshadNiusha@gmail.com">NoshadNiusha@gmail.com</a><br>
+  <span style="display:block;margin-top:6px;font-weight:600;">📞 403-6050760</span>
+</footer>
+</section>
+
+<script>
+  // Section animation
+  const sections=document.querySelectorAll('section');
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+  },{threshold:0.3});
+  sections.forEach(s=>observer.observe(s));
+
+  // Camera flash
+  function cameraFlash(){
+    const f=document.createElement('div');
+    f.className='flash';
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),800);
+  }
+
+  // Intro & Music controls
+  const intro=document.getElementById('intro');
+  const music=document.getElementById('bg-music');
+  const btn=document.getElementById('enterBtn');
+  const musicBtn=document.getElementById('music-btn');
+
+  btn.addEventListener('click',()=>{
+    cameraFlash();
+    intro.classList.add('hidden');
+    setTimeout(()=>intro.remove(),800);
+  });
+
+  musicBtn.addEventListener('click',()=>{
+    if(music.paused){music.play();musicBtn.textContent='🔊';}
+    else{music.pause();musicBtn.textContent='🎵';}
+  });
+</script>
+</body>
+</html>
